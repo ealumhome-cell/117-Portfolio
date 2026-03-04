@@ -7,5 +7,5 @@ Windows: venv\Scripts\activate
 ----- Install Flask -----
 pip install django
 
------ Run server.py file -----
-Windows: python server.py
+----- Run server -----
+Windows: python manage.py runserver
