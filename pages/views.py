@@ -24,8 +24,8 @@ class PostListView(ListView):
     """
     PostListView help us to display all posts from the db with a Draft status
     """
-    template_name = "posts/List.html"
-    #model = Post
+    template_name = "posts/list.html"
+    model = Post
     context_object_name = "post"
     #published_status = Status.objects.get(name="Published")
     #Queryset atribute allow us to select some data from the db by using the model class
@@ -64,7 +64,6 @@ class PostDetailView(DetailView):
 
 
 class PostCreateView(CreateView):
-   
    template_name = "posts/new.html" 
    model = Post
    fields = ["title", "subtitle", "body"]
@@ -90,3 +89,16 @@ class PostUpdateView(UpdateView):
 
 class LoginPageViews(TemplateView):
     template_name="registration/login.html"
+
+from django.core.mail import send_mail
+from django.http import HttpResponse
+
+def send_test_email(request):
+    send_mail(
+        subject="Welcome to Ashton L Ealum's Portfolio",
+        message="This is a working email sent from Potential Employer!",
+        from_email="ealumhome@gmail.com",
+        recipient_list=["recipient@example.com"],
+        fail_silently=False,
+    )
+    return HttpResponse("Email sent successfully!")
